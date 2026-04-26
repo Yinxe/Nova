@@ -18,11 +18,22 @@ menu:
     path: /about
     icon: user
 
-widgets:
-  - search
-  - recent_posts
-  - category
-  - tagcloud
+hotlinks:
+  - name: Github
+    url: https://github.com
+    icon: github
+  - name: DeepSeek
+    url: https://deepseek.com
+    icon: search
+  - name: C++ Docs
+    url: https://cplusplus.com
+    icon: code
+  - name: Wallhaven
+    url: https://wallhaven.cc
+    icon: image
+  - name: Arch Wiki
+    url: https://wiki.archlinux.org
+    icon: book
 
 excerpt_length: 200
 
