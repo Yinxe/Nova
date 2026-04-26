@@ -19,13 +19,14 @@
             <%- list_categories(page.categories, { show_count: false, depth: 1 }) %>
           </span>
         <% } %>
-        <% if (page.tags && page.tags.length) { %>
-          <span class="post-meta-divider"></span>
-          <span class="post-tags">
-            <%- list_tags(page.tags, { show_count: false }) %>
-          </span>
-        <% } %>
       </div>
+      <% if (page.tags && page.tags.length) { %>
+        <div class="post-tags">
+          <% page.tags.each(function(tag) { %>
+            <a href="<%= url_for('/tags/' + tag.name) %>" class="tag-item" data-tag="<%= tag.name %>">#<%= tag.name %></a>
+          <% }); %>
+        </div>
+      <% } %>
     </div>
   </header>
 
@@ -220,6 +221,29 @@
   document.addEventListener('DOMContentLoaded', function() {
     wrapCodeBlocks();
     setTimeout(setupTocScrollSpy, 100);
+    initTagColors();
   });
+
+  function initTagColors() {
+    var tags = document.querySelectorAll('.tag-item');
+    var colors = ['cyan', 'purple', 'green', 'orange', 'pink', 'yellow', 'red', 'teal'];
+
+    tags.forEach(function(tag) {
+      var tagName = tag.getAttribute('data-tag');
+      var hash = hashCode(tagName);
+      var colorIndex = Math.abs(hash) % colors.length;
+      tag.setAttribute('data-color', colors[colorIndex]);
+    });
+  }
+
+  function hashCode(str) {
+    var hash = 0;
+    for (var i = 0; i < str.length; i++) {
+      var char = str.charCodeAt(i);
+      hash = ((hash << 5) - hash) + char;
+      hash = hash & hash;
+    }
+    return hash;
+  }
 })();
 </script>

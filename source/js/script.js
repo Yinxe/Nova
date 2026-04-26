@@ -9,14 +9,6 @@
     localStorage.setItem('theme', theme);
   }
 
-  function getPreferredTheme() {
-    var saved = localStorage.getItem('theme');
-    if (saved) return saved;
-    return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-  }
-
-  setTheme(getPreferredTheme());
-
   if (toggle) {
     toggle.addEventListener('click', function() {
       var current = html.getAttribute('data-theme');
@@ -35,13 +27,6 @@
         hamburger.classList.remove('active');
         nav.classList.remove('active');
       });
-    });
-  }
-
-  if (typeof hljs !== 'undefined') {
-    hljs.configure({ ignoreUnescapedHTML: true });
-    document.querySelectorAll('pre code').forEach(function(block) {
-      hljs.highlightElement(block);
     });
   }
 })();
