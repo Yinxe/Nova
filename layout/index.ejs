@@ -1,19 +1,127 @@
-<% if (is_home()) { %>
-  <section class="post-list">
-    <% page.posts.each(function(post) { %>
-      <article class="post-item">
-        <h2><a href="<%= url_for(post.path) %>"><%= post.title %></a></h2>
-        <div class="post-meta">
-          <span><%= date(post.date) %></span>
-          <% if (post.categories.length) { %>
-            <span><%= list_categories(post.categories, { show_count: false }) %></span>
+<section class="home">
+
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="greeting">
+        <span class="greeting-text">Hello, Good morning!</span>
+        <span class="greeting-time" id="clock">Now time: --:--:--</span>
+      </div>
+      <p class="hero-subtitle">// <%= config.description %> //</p>
+    </div>
+  </div>
+
+  <div class="search-box">
+    <div class="search-container">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.35-4.35"></path>
+      </svg>
+      <input type="text" class="search-input" placeholder="Please write search word..." id="searchInput">
+      <span class="search-hint">Ctrl+K</span>
+    </div>
+  </div>
+
+  <div class="hot-links">
+    <div class="section-header">
+      <span class="section-tag">//</span>
+      <h2>Hot Links</h2>
+    </div>
+    <div class="links-grid">
+      <a href="https://github.com" class="link-card" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        <span>Github</span>
+      </a>
+      <a href="https://deepseek.com" class="link-card" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        <span>DeepSeek</span>
+      </a>
+      <a href="https://cplusplus.com" class="link-card" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.5 3L8 6.5H5v11h3v-6.5h.5L10 15l1.5-4H14v-4h-1.5z"/></svg>
+        <span>C++ Docs</span>
+      </a>
+      <a href="https://wallhaven.cc" class="link-card" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16v16H4V4zm2 2v12h12V6H6zm2 2h8v2H8V8zm0 4h5v2H8v-2z"/></svg>
+        <span>Wallhaven</span>
+      </a>
+      <a href="https://wiki.archlinux.org" class="link-card" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+        <span>Arch Wiki</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="latest-posts">
+    <div class="section-header">
+      <span class="section-tag">//</span>
+      <h2>Latest Articles</h2>
+    </div>
+    <div class="posts-grid">
+      <% page.posts.each(function(post) { %>
+        <article class="post-card">
+          <% if (post.cover) { %>
+            <div class="card-cover">
+              <img src="<%= post.cover %>" alt="<%= post.title %>">
+            </div>
           <% } %>
-        </div>
-        <div class="post-excerpt">
-          <%= truncate(strip_html(post.content), { length: theme.excerpt_length }) %>
-        </div>
-      </article>
-    <% }) %>
-    <%- paginator() %>
-  </section>
-<% } %>
+          <div class="card-content">
+            <h3 class="card-title">
+              <a href="<%= url_for(post.path) %>"><%= post.title %></a>
+            </h3>
+            <div class="card-meta">
+              <time><%= date(post.date, 'YYYY-MM-DD') %></time>
+              <% if (post.categories.length) { %>
+                <span class="card-category"><%= post.categories.data[0].name %></span>
+              <% } %>
+            </div>
+            <% if (post.tags.length) { %>
+              <div class="card-tags">
+                <% post.tags.each(function(tag) { %>
+                  <span class="tag"><%= tag.name %></span>
+                <% }) %>
+              </div>
+            <% } %>
+          </div>
+          <div class="card-overlay"></div>
+        </article>
+      <% }) %>
+    </div>
+    <% if (page.posts.length > 6) { %>
+      <div class="load-more">
+        <a href="<%= url_for('/archives') %>" class="more-btn">
+          <span>View All</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+      </div>
+    <% } %>
+  </div>
+
+</section>
+
+<script>
+(function() {
+  function updateClock() {
+    var now = new Date();
+    var hours = String(now.getHours()).padStart(2, '0');
+    var minutes = String(now.getMinutes()).padStart(2, '0');
+    var seconds = String(now.getSeconds()).padStart(2, '0');
+    document.getElementById('clock').textContent = 'Now time: ' + hours + ':' + minutes + ':' + seconds;
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  var input = document.getElementById('searchInput');
+  if (input) {
+    input.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter' && !input.value.trim()) {
+        input.focus();
+      }
+    });
+    input.addEventListener('blur', function() {
+      if (!input.value.trim()) {
+        input.placeholder = 'Please write search word...';
+      }
+    });
+  }
+})();
+</script>
