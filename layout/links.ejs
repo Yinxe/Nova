@@ -13,13 +13,26 @@
   </div>
 
   <% if (page.content && page.content.trim()) { %>
+    <%
+      const content = page.content;
+      const h2Match = content.match(/<h2[^>]*>(.*?)<\/h2>/i);
+      let introTitle = '';
+      let introContent = content;
+      
+      if (h2Match) {
+        introTitle = h2Match[1];
+        introContent = content.replace(h2Match[0], '');
+      }
+    %>
     <section class="links-intro">
-      <div class="section-header">
-        <span class="section-tag">//</span>
-        <h2>关于</h2>
-      </div>
+      <% if (introTitle) { %>
+        <div class="section-header">
+          <span class="section-tag">//</span>
+          <h2><%- introTitle %></h2>
+        </div>
+      <% } %>
       <div class="page-content">
-        <%- page.content %>
+        <%- introContent %>
       </div>
     </section>
   <% } %>
