@@ -1,6 +1,8 @@
 (function() {
   var toggle = document.getElementById('themeToggle');
   var html = document.documentElement;
+  var hamburger = document.getElementById('hamburger');
+  var nav = document.getElementById('headerNav');
 
   function setTheme(theme) {
     html.setAttribute('data-theme', theme);
@@ -19,6 +21,27 @@
     toggle.addEventListener('click', function() {
       var current = html.getAttribute('data-theme');
       setTheme(current === 'light' ? 'dark' : 'light');
+    });
+  }
+
+  if (hamburger && nav) {
+    hamburger.addEventListener('click', function() {
+      hamburger.classList.toggle('active');
+      nav.classList.toggle('active');
+    });
+
+    nav.querySelectorAll('.nav-link').forEach(function(link) {
+      link.addEventListener('click', function() {
+        hamburger.classList.remove('active');
+        nav.classList.remove('active');
+      });
+    });
+  }
+
+  if (typeof hljs !== 'undefined') {
+    hljs.configure({ ignoreUnescapedHTML: true });
+    document.querySelectorAll('pre code').forEach(function(block) {
+      hljs.highlightElement(block);
     });
   }
 })();

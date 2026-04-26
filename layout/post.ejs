@@ -1,27 +1,171 @@
-<article class="post">
+<article class="post-page">
+  <%- css('css/post.css') %>
+
   <header class="post-header">
-    <h1><%= page.title %></h1>
-    <div class="post-meta">
-      <span><%= date(page.date) %></span>
-      <% if (page.categories.length) { %>
-        <span><%= list_categories(page.categories, { show_count: false }) %></span>
-      <% } %>
-      <% if (page.tags.length) { %>
-        <span><%= list_tags(page.tags, { show_count: false }) %></span>
-      <% } %>
+    <div class="post-header-bg"></div>
+    <div class="post-header-content">
+      <h1 class="post-title"><%= page.title %></h1>
+      <div class="post-meta">
+        <span class="post-meta-item">
+          <i class="far fa-calendar"></i>
+          <time><%= date(page.date, 'YYYY-MM-DD') %></time>
+        </span>
+        <% if (page.categories && page.categories.length) { %>
+          <span class="post-meta-divider"></span>
+          <span class="post-categories">
+            <%- list_categories(page.categories, { show_count: false, depth: 1 }) %>
+          </span>
+        <% } %>
+        <% if (page.tags && page.tags.length) { %>
+          <span class="post-meta-divider"></span>
+          <span class="post-tags">
+            <%- list_tags(page.tags, { show_count: false }) %>
+          </span>
+        <% } %>
+      </div>
     </div>
   </header>
-  <div class="post-content">
-    <%- page.content %>
+
+  <div class="post-layout">
+    <aside class="post-toc">
+      <% if (page.toc !== false) { %>
+        <nav id="toc">
+          <p class="toc-title"><%= __('toc') || 'Table of Contents' %></p>
+          <%- toc(page.content, { list_number: false, class: 'toc-list' }) %>
+        </nav>
+      <% } %>
+    </aside>
+
+    <div class="post-content">
+      <%- page.content %>
+    </div>
   </div>
+
   <% if (page.prev || page.next) { %>
-    <nav class="post-nav">
+    <nav class="post-nav container">
       <% if (page.prev) { %>
-        <a href="<%= url_for(page.prev.path) %>" class="prev">&laquo; <%= page.prev.title %></a>
+        <a href="<%= url_for(page.prev.path) %>" class="post-nav-link prev">
+          <span class="nav-link-label"><%= __('prev') || '← Previous' %></span>
+          <span class="nav-link-title"><%= page.prev.title %></span>
+        </a>
       <% } %>
       <% if (page.next) { %>
-        <a href="<%= url_for(page.next.path) %>" class="next"><%= page.next.title %> &raquo;</a>
+        <a href="<%= url_for(page.next.path) %>" class="post-nav-link next">
+          <span class="nav-link-label"><%= __('next') || 'Next →' %></span>
+          <span class="nav-link-title"><%= page.next.title %></span>
+        </a>
       <% } %>
     </nav>
   <% } %>
 </article>
+
+<script>
+(function() {
+  function wrapCodeBlocks() {
+    document.querySelectorAll('.post-content pre code').forEach(function(block) {
+      var pre = block.parentElement;
+      if (pre.classList.contains('code-block')) return;
+
+      var code = block.textContent || block.innerText;
+      var lines = code.split('\n');
+      var lang = block.className.replace('language-', '') || 'text';
+
+      var linesHtml = lines.map(function(line, i) {
+        return '<span>' + (i + 1) + '</span>';
+      }).join('');
+
+      var lineNumbers = document.createElement('div');
+      lineNumbers.className = 'code-line-numbers';
+      lineNumbers.innerHTML = linesHtml;
+
+      var wrapper = document.createElement('div');
+      wrapper.className = 'code-wrapper';
+
+      var codeContent = document.createElement('div');
+      codeContent.className = 'code-content';
+      codeContent.appendChild(pre.cloneNode(true));
+
+      pre.parentNode.insertBefore(wrapper, pre);
+      wrapper.appendChild(lineNumbers);
+      wrapper.appendChild(codeContent);
+
+      var header = document.createElement('div');
+      header.className = 'code-header';
+
+      var langSpan = document.createElement('span');
+      langSpan.className = 'code-lang';
+      langSpan.textContent = lang;
+
+      var actions = document.createElement('div');
+      actions.className = 'code-actions';
+
+      var copyBtn = document.createElement('button');
+      copyBtn.className = 'code-btn copy-btn';
+      copyBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span>Copy</span>';
+
+      copyBtn.addEventListener('click', (function(codeToCopy, btn) {
+        return function() {
+          navigator.clipboard.writeText(codeToCopy).then(function() {
+            btn.classList.add('copied');
+            btn.querySelector('span').textContent = 'Copied!';
+            setTimeout(function() {
+              btn.classList.remove('copied');
+              btn.querySelector('span').textContent = 'Copy';
+            }, 1500);
+          });
+        };
+      })(code, copyBtn));
+
+      actions.appendChild(copyBtn);
+      header.appendChild(langSpan);
+      header.appendChild(actions);
+
+      pre.parentNode.removeChild(pre);
+
+      var codeBlock = wrapper.parentNode;
+      codeBlock.insertBefore(header, wrapper);
+      codeBlock.classList.add('code-block');
+    });
+  }
+
+  function setupTocScrollSpy() {
+    var toc = document.getElementById('toc');
+    if (!toc) return;
+
+    var links = toc.querySelectorAll('.toc-link');
+    var headings = [];
+    var current = null;
+
+    document.querySelectorAll('.post-content h1, .post-content h2, .post-content h3, .post-content h4').forEach(function(heading) {
+      if (heading.id) {
+        headings.push(heading);
+      }
+    });
+
+    function updateActiveLink() {
+      var scrollY = window.scrollY;
+
+      headings.forEach(function(heading) {
+        if (scrollY >= heading.offsetTop - 120) {
+          current = heading;
+        }
+      });
+
+      links.forEach(function(link) {
+        link.classList.remove('active');
+        if (current && link.getAttribute('href') === '#' + current.id) {
+          link.classList.add('active');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', updateActiveLink);
+    updateActiveLink();
+  }
+
+  document.addEventListener('DOMContentLoaded', function() {
+    wrapCodeBlocks();
+    setupTocScrollSpy();
+  });
+})();
+</script>
