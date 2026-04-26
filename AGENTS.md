@@ -1,10 +1,10 @@
-# Glacier Theme
+# Nova Theme
 
 > Hexo theme with cyberpunk aesthetics, dual-tone cyan/purple accents, glassmorphism cards, and smooth dark/light toggle.
 
 ## Context
 
-This is a Hexo **theme** repository. Theme lives in `themes/glacier/`, parent blog is `/home/yinxin/hexo/`.
+This is a Hexo **theme** repository. Theme lives in `themes/nova/`, parent blog is `/home/yinxin/hexo/`.
 
 ## Quick Commands
 

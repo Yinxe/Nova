@@ -1,4 +1,4 @@
-# Glacier Theme
+# Nova Theme
 
 一款 Hexo 博客主题，拥有赛博朋克美学、双色调青色/紫色强调色、玻璃拟态卡片，以及流畅的明暗切换功能。
 
@@ -18,7 +18,7 @@
 
 ```bash
 cd your-hexo-site/themes
-git clone https://github.com/yourusername/glacier.git
+git clone https://github.com/yourusername/nova.git
 ```
 
 ### 2. 安装依赖
@@ -57,7 +57,7 @@ search:
 在 `_config.yml` 中设置：
 
 ```yaml
-theme: glacier
+theme: nova
 ```
 
 ### 5. 生成索引
@@ -68,7 +68,7 @@ pnpm clean && pnpm build
 
 ## 配置
 
-主题配置文件位于 `themes/glacier/_config.yml`。
+主题配置文件位于 `themes/nova/_config.yml`。
 
 ### 导航菜单
 
@@ -311,7 +311,7 @@ Friends:
 ### 目录结构
 
 ```
-glacier/
+nova/
 ├── layout/              # EJS 模板
 │   ├── partial/         # 可复用组件
 │   │   ├── icon.ejs    # 图标组件
