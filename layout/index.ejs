@@ -4,7 +4,7 @@
     <div class="hero-bg"></div>
     <div class="hero-content">
       <div class="greeting">
-        <span class="greeting-text">Hello, Good morning!</span>
+        <p id="hitokoto"><a href="#" id="hitokoto_text">:D 获取中...</a></p>
         <span class="greeting-time" id="clock">Now time: --:--:--</span>
       </div>
       <p class="hero-subtitle">// <%= config.description %> //</p>
@@ -105,21 +105,28 @@
     var hours = String(now.getHours()).padStart(2, '0');
     var minutes = String(now.getMinutes()).padStart(2, '0');
     var seconds = String(now.getSeconds()).padStart(2, '0');
-    document.getElementById('clock').textContent = 'Now time: ' + hours + ':' + minutes + ':' + seconds;
+    var el = document.getElementById('clock');
+    if (el) el.textContent = 'Now time: ' + hours + ':' + minutes + ':' + seconds;
   }
   updateClock();
   setInterval(updateClock, 1000);
+
+  var hitokotoText = document.getElementById('hitokoto_text');
+  if (hitokotoText) {
+    fetch('https://v1.hitokoto.cn')
+      .then(function(response) { return response.json(); })
+      .then(function(data) {
+        hitokotoText.href = 'https://hitokoto.cn/?uuid=' + data.uuid;
+        hitokotoText.innerText = data.hitokoto;
+      })
+      .catch(function() {});
+  }
 
   var input = document.getElementById('searchInput');
   if (input) {
     input.addEventListener('keypress', function(e) {
       if (e.key === 'Enter' && !input.value.trim()) {
         input.focus();
-      }
-    });
-    input.addEventListener('blur', function() {
-      if (!input.value.trim()) {
-        input.placeholder = 'Please write search word...';
       }
     });
   }
