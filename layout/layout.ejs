@@ -12,6 +12,8 @@
   <%- css('css/base.css') %>
   <%- css('css/layout.css') %>
   <%- css('css/components.css') %>
+  <script src="https://cdn.bootcdn.net/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="<%= url_for('/js/script.js') %>"></script>
   <script>
     (function() {
       var saved = localStorage.getItem('theme');
@@ -85,8 +87,6 @@
     </div>
   </footer>
 
-  <script src="https://cdn.bootcdn.net/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-  <%- js('js/script.js') %>
   <script>
     document.addEventListener('DOMContentLoaded', function() {
       if (typeof hljs !== 'undefined') {
