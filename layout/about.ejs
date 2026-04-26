@@ -1,0 +1,157 @@
+<section class="about-page">
+  <div class="page-header">
+    <div class="page-header-bg"></div>
+    <div class="page-header-content">
+      <div class="about-avatar-wrapper">
+        <div class="about-avatar-ring"></div>
+        <div class="about-avatar">
+          <% if (page.avatar) { %>
+            <img src="<%= url_for(page.avatar) %>" alt="Avatar">
+          <% } else { %>
+            <svg viewBox="0 0 100 100" fill="none">
+              <circle cx="50" cy="50" r="48" stroke="var(--accent-cyan)" stroke-width="2"/>
+              <circle cx="50" cy="35" r="15" fill="var(--accent-cyan)" opacity="0.3"/>
+              <path d="M50 55 C30 55 20 75 20 90 L80 90 C80 75 70 55 50 55" fill="var(--accent-cyan)" opacity="0.3"/>
+            </svg>
+          <% } %>
+        </div>
+      </div>
+      <div class="section-header">
+        <span class="section-tag">//</span>
+        <h1><%= page.title %></h1>
+      </div>
+      <p class="page-subtitle">// about me //</p>
+    </div>
+  </div>
+
+  <div class="about-content">
+    <div class="about-cards">
+      <% if (page.skills && page.skills.length) { %>
+        <div class="about-card about-card-full">
+          <div class="section-header">
+            <span class="section-tag">//</span>
+            <h2>Skills</h2>
+          </div>
+          <div class="about-tags">
+            <% page.skills.forEach(function(skill) { %>
+              <span class="tag"><%= skill %></span>
+            <% }); %>
+          </div>
+        </div>
+      <% } %>
+
+      <% if (page.education) { %>
+        <div class="about-card">
+          <div class="section-header">
+            <span class="section-tag">//</span>
+            <h2>Education</h2>
+          </div>
+          <div class="about-edu">
+            <span class="edu-year"><%= page.education.year || '2020 - 2024' %></span>
+            <span class="edu-title"><%= page.education.title || 'Computer Science' %></span>
+          </div>
+        </div>
+      <% } %>
+
+      <% if (page.stats !== false) { %>
+        <div class="about-card">
+          <div class="section-header">
+            <span class="section-tag">//</span>
+            <h2>Stats</h2>
+          </div>
+          <div class="about-stats">
+            <div class="stat-item">
+              <span class="stat-num"><%= site.posts.length %></span>
+              <span class="stat-label">Posts</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num"><%= site.categories.length %></span>
+              <span class="stat-label">Categories</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num"><%= site.tags.length %></span>
+              <span class="stat-label">Tags</span>
+            </div>
+          </div>
+        </div>
+      <% } %>
+
+      <% if (page.contacts) { %>
+        <div class="about-card about-card-full about-card-contact">
+          <div class="section-header">
+            <span class="section-tag">//</span>
+            <h2>Contact</h2>
+          </div>
+          <div class="about-contacts">
+            <% if (page.contacts.github) { %>
+              <a href="<%= page.contacts.github %>" target="_blank" rel="noopener" class="contact-link">
+                <%- partial('partial/icon', { icon: 'github' }) %>
+                <span>GitHub</span>
+              </a>
+            <% } %>
+            <% if (page.contacts.email) { %>
+              <a href="mailto:<%= page.contacts.email %>" class="contact-link">
+                <%- partial('partial/icon', { icon: 'envelope' }) %>
+                <span>Email</span>
+              </a>
+            <% } %>
+            <% if (page.contacts.qq) { %>
+              <a href="javascript:void(0);" class="contact-link contact-link-copy" data-content="<%= page.contacts.qq %>" title="点击复制QQ号">
+                <%- partial('partial/icon', { icon: 'comments' }) %>
+                <span>QQ</span>
+              </a>
+            <% } %>
+            <% if (page.contacts.wechat) { %>
+              <a href="javascript:void(0);" class="contact-link contact-link-copy" data-content="<%= page.contacts.wechat %>" title="点击复制微信号">
+                <%- partial('partial/icon', { icon: 'weixin' }) %>
+                <span>WeChat</span>
+              </a>
+            <% } %>
+            <% if (page.contacts.phone) { %>
+              <a href="tel:<%= page.contacts.phone %>" class="contact-link">
+                <%- partial('partial/icon', { icon: 'phone' }) %>
+                <span>Phone</span>
+              </a>
+            <% } %>
+            <% if (page.contacts.twitter) { %>
+              <a href="<%= page.contacts.twitter %>" target="_blank" rel="noopener" class="contact-link">
+                <%- partial('partial/icon', { icon: 'twitter' }) %>
+                <span>Twitter</span>
+              </a>
+            <% } %>
+            <% if (page.contacts.bilibili) { %>
+              <a href="<%= page.contacts.bilibili %>" target="_blank" rel="noopener" class="contact-link">
+                <svg class="fa-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M17.813 4.653h.854c1.51.054 2.769.578 3.387 1.045.568.43.854 1.135.854 1.976 0 .857-.286 1.546-.854 1.976-.618.467-1.877.991-3.387 1.045h-.854V3.573c0-.522.18-.92.512-1.17.315-.247.776-.368 1.391-.368.615 0 1.076.12 1.391.368.332.25.512.648.512 1.17v1.08zM6.833 15.86l2.334-2.25c.208-.198.46-.294.756-.294.296 0 .547.096.756.294.186.18.308.458.373.838l2.594.18c.064-.575.26-1.03.586-1.365.326-.335.742-.503 1.252-.503.49 0 .89.168 1.207.503.316.335.463.79.463 1.365v3.957c0 .558.19 1.017.463 1.365.316.335.716.503 1.207.503.509 0 .926-.18 1.252-.53.325-.336.491-.788.509-1.357l2.605-.18c-.064.4-.186.702-.373.914-.209.212-.47.32-.779.32-.309 0-.56-.097-.779-.32a1.598 1.598 0 0 1-.366-.914l-2.576-.18V16.82c0-.104-.039-.18-.107-.212-.061-.054-.158-.09-.28-.09h-4.266a.49.49 0 0 0-.355.157c-.085.106-.128.25-.128.428l.003.18zM3 18.094c0 .375.121.687.375.95.254.262.575.393.964.393h4.266c.1 0 .19.032.267.09.078.054.119.138.119.212v1.11c0 .533-.18.975-.532 1.33-.352.354-.807.53-1.364.53-.558 0-1.012-.176-1.364-.53-.352-.354-.532-.797-.532-1.33V17.05c0-.106-.042-.18-.119-.212a.49.49 0 0 0-.355-.157H4.34c-.389 0-.71.13-.964.393-.254.262-.375.575-.375.95v2.12zm10.406-5.92c-.44 0-.818.155-1.14.46-.322.308-.474.718-.474 1.242l2.293.18c0-.522.18-.932.518-1.242.336-.308.754-.463 1.252-.463.491 0 .91.156 1.234.463.328.31.486.72.486 1.242v.97c0 .104.038.18.107.212.068.054.166.09.28.09h1.252v5.22c0 .558.18 1.012.532 1.365.352.352.807.532 1.364.532.558 0 1.012-.18 1.364-.532.352-.352.532-.807.532-1.365v-5.22h1.263c.113 0 .212-.036.28-.09.07-.031.107-.108.107-.212v-.97c0-.533-.159-.934-.486-1.242-.325-.305-.743-.46-1.234-.46-.509 0-.916.154-1.252.463-.338.31-.518.72-.518 1.242l2.576.18c0-.786-.33-1.436-.985-1.94-.655-.506-1.482-.758-2.482-.758-.997 0-1.825.252-2.483.758-.655.504-.985 1.154-.985 1.94v.18h-4.266c-.389 0-.71-.13-.964-.393-.254-.262-.375-.575-.375-.95v-2.12zm5.22 6.64l2.334-2.25c.208-.198.46-.294.756-.294.296 0 .547.096.756.294.186.18.308.458.373.838l2.594.18c.064-.575.26-1.03.586-1.365.326-.335.742-.503 1.252-.503.49 0 .89.168 1.207.503.316.335.463.79.463 1.365v3.957c0 .558.19 1.017.463 1.365.316.335.716.503 1.207.503.509 0 .926-.18 1.252-.53.325-.336.491-.788.509-1.357l2.605-.18c-.064.4-.186.702-.373.914-.209.212-.47.32-.779.32-.309 0-.56-.097-.779-.32a1.598 1.598 0 0 1-.366-.914l-2.576-.18V16.82c0-.104-.039-.18-.107-.212-.061-.054-.158-.09-.28-.09H17.19a.49.49 0 0 0-.355.157c-.085.106-.128.25-.128.428l.003.18z"/></svg>
+                <span>Bilibili</span>
+              </a>
+            <% } %>
+            <% if (page.contacts.douyin) { %>
+              <a href="<%= page.contacts.douyin %>" target="_blank" rel="noopener" class="contact-link">
+                <svg class="fa-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.37-4.81 2.93 2.93 0 0 1 .88.13V9.4a6.34 6.34 0 0 0-1-.12A6.37 6.37 0 0 0 3.15 15.4a6.37 6.37 0 0 0 6.38 6.38 6.38 6.38 0 0 0 6.38-6.38V9a7.19 7.19 0 0 0 4.68-6.31zm-.93 7.62a4.79 4.79 0 1 1 0-9.58 4.79 4.79 0 0 1 0 9.58z"/></svg>
+                <span>Douyin</span>
+              </a>
+            <% } %>
+            <% if (page.contacts.rss) { %>
+              <a href="<%= url_for(page.contacts.rss) %>" class="contact-link">
+                <%- partial('partial/icon', { icon: 'rss' }) %>
+                <span>RSS</span>
+              </a>
+            <% } %>
+          </div>
+        </div>
+      <% } %>
+    </div>
+
+    <% if (page.content && page.content.trim()) { %>
+      <div class="about-markdown">
+        <div class="section-header">
+          <span class="section-tag">//</span>
+          <h2>More About Me</h2>
+        </div>
+        <div class="page-content">
+          <%- page.content %>
+        </div>
+      </div>
+    <% } %>
+  </div>
+</section>

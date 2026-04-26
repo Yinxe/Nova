@@ -36,3 +36,22 @@
   updateClock();
   setInterval(updateClock, 1000);
 })();
+
+(function() {
+  var copyLinks = document.querySelectorAll('.contact-link-copy');
+  copyLinks.forEach(function(link) {
+    link.addEventListener('click', function() {
+      var content = this.getAttribute('data-content');
+      if (content) {
+        navigator.clipboard.writeText(content).then(function() {
+          var span = link.querySelector('span');
+          var original = span.textContent;
+          span.textContent = 'Copied!';
+          setTimeout(function() {
+            span.textContent = original;
+          }, 1500);
+        });
+      }
+    });
+  });
+})();
