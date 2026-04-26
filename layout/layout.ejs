@@ -51,6 +51,12 @@
             <span class="nav-text"><%= i %></span>
           </a>
         <% } %>
+        <button class="search-toggle" id="searchToggle" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+        </button>
         <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="12" r="5"></circle>
@@ -87,5 +93,145 @@
       </div>
     </div>
   </footer>
+
+  <% if (theme.search && theme.search.enable) { %>
+  <%- partial('partial/search') %>
+  <script>
+  (function() {
+    var modal = document.getElementById('searchModal');
+    var input = document.getElementById('searchInput');
+    var results = document.getElementById('searchResults');
+    var searchToggle = document.getElementById('searchToggle');
+    var selectedIndex = -1;
+    var searchData = [];
+    var debounceTimer;
+
+    function openSearch() {
+      modal.classList.add('active');
+      input.focus();
+      loadSearchIndex();
+    }
+
+    function closeSearch() {
+      modal.classList.remove('active');
+      input.value = '';
+      results.innerHTML = '';
+      selectedIndex = -1;
+    }
+
+    function loadSearchIndex() {
+      if (searchData.length) return;
+      fetch('/search.xml')
+        .then(function(r) { return r.text(); })
+        .then(function(xml) {
+          var parser = new DOMParser();
+          var doc = parser.parseFromString(xml, 'text/xml');
+          var items = doc.querySelectorAll('entry');
+          searchData = Array.from(items).map(function(item) {
+            return {
+              title: item.querySelector('title')?.textContent || '',
+              url: item.querySelector('url')?.textContent || item.querySelector('link')?.getAttribute('href') || '',
+              content: item.querySelector('content')?.textContent || ''
+            };
+          });
+        });
+    }
+
+    function highlight(text, query) {
+      if (!query.trim()) return text;
+      var regex = new RegExp('(' + query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+      return text.replace(regex, '<mark>$1</mark>');
+    }
+
+    function performSearch(query) {
+      if (!query.trim()) {
+        results.innerHTML = '<div class="search-empty">Type to search...</div>';
+        selectedIndex = -1;
+        return;
+      }
+      query = query.toLowerCase();
+      var matches = searchData.filter(function(item) {
+        return item.title.toLowerCase().includes(query) ||
+               item.content.toLowerCase().includes(query);
+      }).slice(0, 8);
+
+      if (matches.length) {
+        results.innerHTML = matches.map(function(item, i) {
+          var excerpt = item.content.replace(/<[^>]+>/g, '').substring(0, 80);
+          return '<a href="' + item.url + '" class="search-result-item' + (i === selectedIndex ? ' selected' : '') + '" data-index="' + i + '">' +
+                 '<div class="result-title">' + highlight(item.title, query) + '</div>' +
+                 '<div class="result-excerpt">' + highlight(excerpt + '...', query) + '</div></a>';
+        }).join('');
+      } else {
+        results.innerHTML = '<div class="search-no-results">No results found for "' + query + '"</div>';
+      }
+    }
+
+    function navigate(direction) {
+      var items = results.querySelectorAll('.search-result-item');
+      if (!items.length) return;
+
+      items[selectedIndex]?.classList.remove('selected');
+
+      if (direction === 'down') {
+        selectedIndex = (selectedIndex + 1) % items.length;
+      } else {
+        selectedIndex = selectedIndex <= 0 ? items.length - 1 : selectedIndex - 1;
+      }
+
+      items[selectedIndex]?.classList.add('selected');
+      items[selectedIndex]?.scrollIntoView({ block: 'nearest' });
+    }
+
+    function selectCurrent() {
+      var selected = results.querySelector('.search-result-item.selected');
+      if (selected) {
+        window.location.href = selected.href;
+      }
+    }
+
+    if (searchToggle && modal) {
+      searchToggle.addEventListener('click', openSearch);
+      modal.querySelector('.search-overlay').addEventListener('click', closeSearch);
+
+      input.addEventListener('input', function() {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(function() {
+          performSearch(input.value);
+        }, 150);
+      });
+
+      input.addEventListener('keydown', function(e) {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          navigate('down');
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          navigate('up');
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          selectCurrent();
+        } else if (e.key === 'Escape') {
+          closeSearch();
+        }
+      });
+
+      results.addEventListener('click', function(e) {
+        var item = e.target.closest('.search-result-item');
+        if (item) {
+          window.location.href = item.href;
+        }
+      });
+
+      document.addEventListener('keydown', function(e) {
+        if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+          e.preventDefault();
+          openSearch();
+        }
+      });
+    }
+  })();
+  </script>
+  <% } %>
 </body>
 </html>

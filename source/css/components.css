@@ -85,6 +85,37 @@
   line-height: 1;
 }
 
+.search-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-left: 8px;
+  padding: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.search-toggle:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--accent-cyan);
+}
+
+.search-toggle svg {
+  width: 18px;
+  height: 18px;
+  color: var(--text-secondary);
+  transition: var(--transition-smooth);
+}
+
+.search-toggle:hover svg {
+  color: var(--accent-cyan);
+}
+
 .theme-toggle {
   display: flex;
   align-items: center;

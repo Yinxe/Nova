@@ -12,19 +12,7 @@
     </div>
   </div>
 
-  <% if (theme.search && theme.search.enable) { %>
-  <div class="search-box">
-    <div class="search-container">
-      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <circle cx="11" cy="11" r="8"></circle>
-        <path d="m21 21-4.35-4.35"></path>
-      </svg>
-      <input type="text" class="search-input" placeholder="Search articles..." id="searchInput" autocomplete="off">
-      <span class="search-hint">Ctrl+K</span>
-    </div>
-    <div class="search-results" id="searchResults"></div>
-  </div>
-  <% } %>
+
 
   <% if (theme.hotlinks && theme.hotlinks.length) { %>
   <div class="hot-links">
@@ -128,68 +116,5 @@
       .catch(function() {});
   }
 
-  var searchInput = document.getElementById('searchInput');
-  var searchResults = document.getElementById('searchResults');
-  var searchData = [];
-
-  function loadSearchIndex() {
-    fetch('/search.xml')
-      .then(function(response) { return response.text(); })
-      .then(function(xml) {
-        var parser = new DOMParser();
-        var doc = parser.parseFromString(xml, 'text/xml');
-        var items = doc.querySelectorAll('entry');
-        searchData = Array.from(items).map(function(item) {
-          return {
-            title: item.querySelector('title')?.textContent || '',
-            url: item.querySelector('url')?.textContent || item.querySelector('link')?.getAttribute('href') || '',
-            content: item.querySelector('content')?.textContent || ''
-          };
-        });
-      })
-      .catch(function() {});
-  }
-
-  function performSearch(query) {
-    if (!query.trim() || !searchData.length) {
-      searchResults.innerHTML = '';
-      return;
-    }
-    query = query.toLowerCase();
-    var results = searchData.filter(function(item) {
-      return item.title.toLowerCase().includes(query) ||
-             item.content.toLowerCase().includes(query);
-    }).slice(0, 8);
-
-    if (results.length) {
-      searchResults.innerHTML = results.map(function(r) {
-        return '<a href="' + r.url + '" class="search-result-item">' +
-               '<span class="result-title">' + r.title + '</span></a>';
-      }).join('');
-    } else {
-      searchResults.innerHTML = '<div class="search-no-results">No results found</div>';
-    }
-  }
-
-  if (searchInput) {
-    loadSearchIndex();
-    var debounceTimer;
-    searchInput.addEventListener('input', function() {
-      clearTimeout(debounceTimer);
-      debounceTimer = setTimeout(function() {
-        performSearch(searchInput.value);
-      }, 200);
-    });
-    searchInput.addEventListener('keypress', function(e) {
-      if (e.key === 'Enter' && !searchInput.value.trim()) {
-        searchInput.focus();
-      }
-    });
-    document.addEventListener('click', function(e) {
-      if (!e.target.closest('.search-box')) {
-        searchResults.innerHTML = '';
-      }
-    });
-  }
 })();
 </script>
