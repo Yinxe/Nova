@@ -21,7 +21,9 @@ menu:
 hotlinks:
   - name: Github
     url: https://github.com
-    icon: github
+    icon:
+      name: github
+      type: fa-brands
   - name: DeepSeek
     url: https://deepseek.com
     icon: search

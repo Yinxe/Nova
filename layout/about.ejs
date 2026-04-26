@@ -86,7 +86,7 @@
           <div class="about-contacts">
             <% if (page.contacts.github) { %>
               <a href="<%= page.contacts.github %>" target="_blank" rel="noopener" class="contact-link">
-                <%- partial('partial/icon', { icon: 'github' }) %>
+                <%- partial('partial/icon', { icon: { name: 'github', type: 'fa-brands' } }) %>
                 <span>GitHub</span>
               </a>
             <% } %>
