@@ -4,6 +4,9 @@
   <header class="post-header">
     <div class="post-header-bg"></div>
     <div class="post-header-content">
+      <div class="post-eyebrow">
+        <span><%= __('post') || 'Article' %></span>
+      </div>
       <h1 class="post-title"><%= page.title %></h1>
       <div class="post-meta">
         <span class="post-meta-item">
@@ -30,7 +33,13 @@
     <aside class="post-toc">
       <% if (page.toc !== false) { %>
         <nav id="toc">
-          <p class="toc-title"><%= __('toc') || 'Table of Contents' %></p>
+          <p class="toc-title">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+            <%= __('toc') || 'Table of Contents' %>
+          </p>
           <%- toc(page.content, { list_number: false, class: 'toc-list' }) %>
         </nav>
       <% } %>
@@ -42,16 +51,26 @@
   </div>
 
   <% if (page.prev || page.next) { %>
-    <nav class="post-nav container">
+    <nav class="post-nav">
       <% if (page.prev) { %>
         <a href="<%= url_for(page.prev.path) %>" class="post-nav-link prev">
-          <span class="nav-link-label"><%= __('prev') || '← Previous' %></span>
+          <span class="nav-link-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+            <%= __('prev') || 'Previous' %>
+          </span>
           <span class="nav-link-title"><%= page.prev.title %></span>
         </a>
       <% } %>
       <% if (page.next) { %>
         <a href="<%= url_for(page.next.path) %>" class="post-nav-link next">
-          <span class="nav-link-label"><%= __('next') || 'Next →' %></span>
+          <span class="nav-link-label">
+            <%= __('next') || 'Next' %>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </span>
           <span class="nav-link-title"><%= page.next.title %></span>
         </a>
       <% } %>
@@ -132,40 +151,75 @@
     var toc = document.getElementById('toc');
     if (!toc) return;
 
-    var links = toc.querySelectorAll('.toc-link');
-    var headings = [];
-    var current = null;
+    var links = toc.querySelectorAll('.toc-list-link');
+    var headingData = [];
 
-    document.querySelectorAll('.post-content h1, .post-content h2, .post-content h3, .post-content h4').forEach(function(heading) {
-      if (heading.id) {
-        headings.push(heading);
+    links.forEach(function(link) {
+      var href = link.getAttribute('href');
+      if (href && href.startsWith('#')) {
+        var id = decodeURIComponent(href.substring(1));
+        var heading = document.getElementById(id);
+        if (heading) {
+          headingData.push({ id: id, link: link, heading: heading });
+        }
       }
     });
 
-    function updateActiveLink() {
-      var scrollY = window.scrollY;
+    if (headingData.length === 0) return;
 
-      headings.forEach(function(heading) {
-        if (scrollY >= heading.offsetTop - 120) {
-          current = heading;
-        }
-      });
+    var activeLink = null;
+    var isScrolling = false;
+    var lastScrollY = 0;
 
-      links.forEach(function(link) {
-        link.classList.remove('active');
-        if (current && link.getAttribute('href') === '#' + current.id) {
-          link.classList.add('active');
-        }
-      });
+    function setActiveLink(link) {
+      if (link === activeLink) return;
+      links.forEach(function(l) { l.classList.remove('active'); });
+      if (link) {
+        link.classList.add('active');
+        activeLink = link;
+        var hash = link.getAttribute('href');
+        history.replaceState(null, '', hash);
+      }
     }
 
-    window.addEventListener('scroll', updateActiveLink);
+    function updateActiveLink() {
+      var scrollY = window.scrollY;
+      var headerHeight = 100;
+      var closestHeading = null;
+      var closestDistance = Infinity;
+
+      headingData.forEach(function(data) {
+        var offsetTop = data.heading.offsetTop - headerHeight;
+        if (scrollY >= offsetTop) {
+          var distance = scrollY - offsetTop;
+          if (distance < closestDistance) {
+            closestDistance = distance;
+            closestHeading = data;
+          }
+        }
+      });
+
+      if (closestHeading) {
+        setActiveLink(closestHeading.link);
+      }
+    }
+
+    window.addEventListener('scroll', function() {
+      if (isScrolling) return;
+      isScrolling = true;
+      requestAnimationFrame(function() {
+        updateActiveLink();
+        isScrolling = false;
+      });
+    }, { passive: true });
+
+    window.addEventListener('resize', updateActiveLink, { passive: true });
     updateActiveLink();
   }
 
   document.addEventListener('DOMContentLoaded', function() {
     wrapCodeBlocks();
-    setupTocScrollSpy();
+    setTimeout(setupTocScrollSpy, 100);
   });
 })();
 </script>
