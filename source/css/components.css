@@ -20,6 +20,7 @@
 }
 
 .nav-link {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -29,11 +30,43 @@
   color: var(--text-secondary);
   border-radius: var(--radius-sm);
   transition: var(--transition-fast);
+  overflow: hidden;
+}
+
+.nav-link::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 4px;
+  height: 2px;
+  background: var(--accent-cyan);
+  border-radius: 1px;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .nav-link:hover {
   color: var(--text-primary);
   background: var(--bg-card);
+}
+
+.nav-link:hover::before {
+  transform: scaleX(0.5);
+}
+
+.nav-link.active {
+  color: var(--accent-cyan);
+  background: var(--accent-cyan-dim);
+}
+
+.nav-link.active::before {
+  transform: scaleX(1);
+}
+
+.nav-link.active .fa-icon {
+  color: var(--accent-cyan);
 }
 
 .nav-link .fa-icon,
