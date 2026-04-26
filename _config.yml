@@ -18,6 +18,9 @@ menu:
     path: /about
     icon: user
 
+search:
+  enable: true
+
 hotlinks:
   - name: Github
     url: https://github.com
