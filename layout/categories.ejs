@@ -1,13 +1,39 @@
-<section class="category">
-  <h1><%= __('Category') %>: <%= page.category %></h1>
-  <% if (page.posts && page.posts.length) { %>
-    <% page.posts.each(function(post) { %>
-      <article class="post-item">
-        <h2><a href="<%= url_for(post.path) %>"><%= post.title %></a></h2>
-        <div class="post-meta">
-          <span><%= date(post.date) %></span>
+<section class="categories-page">
+  <div class="page-header">
+    <div class="page-header-bg"></div>
+    <div class="page-header-content">
+      <div class="section-header">
+        <span class="section-tag">//</span>
+        <h1>Categories</h1>
+      </div>
+      <p class="page-subtitle">// <%= site.categories.length %> categories in total //</p>
+    </div>
+  </div>
+
+  <div class="categories-grid">
+    <% site.categories.each(function(category) { %>
+      <a href="<%= url_for(category.path) %>" class="category-card">
+        <div class="category-icon">
+          <%- partial('partial/icon', { icon: 'folder' }) %>
         </div>
-      </article>
-    <% }) %>
-  <% } %>
+        <div class="category-info">
+          <h2 class="category-name"><%= category.name %></h2>
+          <span class="category-count"><%= category.posts.length %> posts</span>
+        </div>
+        <div class="category-preview">
+          <% var previewPosts = category.posts.sort('date', -1).limit(3); %>
+          <% previewPosts.each(function(post, idx) { %>
+            <div class="preview-item" style="animation-delay: <%= idx * 0.1 %>s">
+              <span class="preview-date"><%= date(post.date, 'MM-DD') %></span>
+              <span class="preview-title"><%= post.title %></span>
+            </div>
+          <% }); %>
+        </div>
+        <div class="category-arrow">
+          <%- partial('partial/icon', { icon: 'arrow-right' }) %>
+        </div>
+        <div class="category-glow"></div>
+      </a>
+    <% }); %>
+  </div>
 </section>
