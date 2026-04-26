@@ -53,6 +53,25 @@
   text-decoration: underline;
 }
 
+.typewriter-content {
+  display: inline;
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  background: var(--accent-cyan);
+  margin-left: 4px;
+  vertical-align: text-bottom;
+  animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
 .greeting-time {
   font-family: var(--font-mono);
   font-size: 1.5rem;

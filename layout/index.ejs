@@ -5,7 +5,7 @@
     <div class="hero-bg"></div>
     <div class="hero-content">
       <div class="greeting">
-        <p id="hitokoto"><a href="#" id="hitokoto_text">:D 获取中...</a></p>
+        <p id="hitokoto"><a href="#" id="hitokoto_text"><span class="typewriter-content">:D 获取中...</span><span class="typewriter-cursor">|</span></a></p>
         <span class="greeting-time" id="clock">Now time: --:--:--</span>
       </div>
       <p class="hero-subtitle">// <%= config.description %> //</p>
@@ -118,7 +118,21 @@
       .then(function(response) { return response.json(); })
       .then(function(data) {
         hitokotoText.href = 'https://hitokoto.cn/?uuid=' + data.uuid;
-        hitokotoText.innerText = data.hitokoto;
+        var fullText = data.hitokoto;
+        var contentEl = hitokotoText.querySelector('.typewriter-content') || hitokotoText;
+        var text = contentEl.innerText === ':D 获取中...' ? '' : contentEl.innerText;
+        var i = 0;
+        hitokotoText.classList.add('typing');
+        function type() {
+          if (i < fullText.length) {
+            contentEl.innerText = fullText.substring(0, i + 1);
+            i++;
+            setTimeout(type, 60);
+          } else {
+            hitokotoText.classList.remove('typing');
+          }
+        }
+        type();
       })
       .catch(function() {});
   }
