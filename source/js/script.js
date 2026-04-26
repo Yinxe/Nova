@@ -1,33 +1,42 @@
 (function() {
-  var toggle = document.getElementById('themeToggle');
   var html = document.documentElement;
-  var hamburger = document.getElementById('hamburger');
-  var nav = document.getElementById('headerNav');
 
   function setTheme(theme) {
     html.setAttribute('data-theme', theme);
     localStorage.setItem('theme', theme);
   }
 
-  if (toggle) {
-    toggle.addEventListener('click', function() {
-      var current = html.getAttribute('data-theme');
-      setTheme(current === 'light' ? 'dark' : 'light');
-    });
+  function initUI() {
+    var toggle = document.getElementById('themeToggle');
+    var hamburger = document.getElementById('hamburger');
+    var nav = document.getElementById('headerNav');
+
+    if (toggle) {
+      toggle.addEventListener('click', function() {
+        var current = html.getAttribute('data-theme');
+        setTheme(current === 'light' ? 'dark' : 'light');
+      });
+    }
+
+    if (hamburger && nav) {
+      hamburger.addEventListener('click', function() {
+        hamburger.classList.toggle('active');
+        nav.classList.toggle('active');
+      });
+
+      nav.querySelectorAll('.nav-link').forEach(function(link) {
+        link.addEventListener('click', function() {
+          hamburger.classList.remove('active');
+          nav.classList.remove('active');
+        });
+      });
+    }
   }
 
-  if (hamburger && nav) {
-    hamburger.addEventListener('click', function() {
-      hamburger.classList.toggle('active');
-      nav.classList.toggle('active');
-    });
-
-    nav.querySelectorAll('.nav-link').forEach(function(link) {
-      link.addEventListener('click', function() {
-        hamburger.classList.remove('active');
-        nav.classList.remove('active');
-      });
-    });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initUI);
+  } else {
+    initUI();
   }
 })();
 

@@ -13,8 +13,8 @@
   --accent-purple: #a855f7;
   --accent-green: #22c55e;
   --accent-orange: #f97316;
-  --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
-  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'SF Mono', 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  --font-sans: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif;
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 20px;
@@ -30,7 +30,7 @@
   --bg-card: rgba(0, 0, 0, 0.02);
   --bg-card-hover: rgba(0, 0, 0, 0.04);
   --border-color: rgba(0, 0, 0, 0.08);
-  --border-glow: rgba(0, 212, 255, 0.5);
+  --border-glow: rgba(0, 136, 204, 0.5);
   --text-primary: #1a1a1a;
   --text-secondary: #666666;
   --text-muted: #999999;
@@ -99,4 +99,30 @@ a {
   z-index: 9999;
   opacity: 0.03;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+.post-content pre,
+.post-content pre[class*="language-"],
+.post-content code,
+.post-content code[class*="language-"],
+.post-content pre > code,
+pre[class*="language-"] code,
+code[class*="language-"] {
+  background: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  text-shadow: none !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.code-block code {
+  color: inherit !important;
+}
+
+.post-content code:not(.code-block code) {
+  color: var(--accent-cyan) !important;
 }

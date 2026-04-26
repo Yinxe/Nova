@@ -1,5 +1,4 @@
 <article class="post-page">
-  <%- css('css/post.css') %>
 
   <header class="post-header">
     <div class="post-header-bg"></div>
@@ -79,35 +78,39 @@
   <% } %>
 </article>
 
+<script src="https://cdn.bootcdn.net/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdn.bootcdn.net/ajax/libs/prism/1.29.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+<script src="https://cdn.bootcdn.net/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
+<script src="https://cdn.bootcdn.net/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+<script src="https://cdn.bootcdn.net/ajax/libs/prism/1.29.0/components/prism-typescript.min.js"></script>
+<script src="https://cdn.bootcdn.net/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+<script src="https://cdn.bootcdn.net/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+<script src="https://cdn.bootcdn.net/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdn.bootcdn.net/ajax/libs/prism/1.29.0/components/prism-yaml.min.js"></script>
 <script>
 (function() {
-  function wrapCodeBlocks() {
-    document.querySelectorAll('.post-content pre code').forEach(function(block) {
-      var pre = block.parentElement;
-      if (pre.classList.contains('code-block')) return;
+  document.addEventListener('DOMContentLoaded', function() {
+    setupCodeBlocks();
+    if (typeof Prism !== 'undefined') {
+      Prism.highlightAll();
+    }
+    setTimeout(setupTocScrollSpy, 100);
+    initTagColors();
+  });
 
-      var code = block.textContent || block.innerText;
-      var lines = code.split('\n');
-      var lang = block.className.replace('language-', '') || 'text';
+  function setupCodeBlocks() {
+    document.querySelectorAll('.post-content pre').forEach(function(pre) {
+      var code = pre.querySelector('code');
+      if (!code) return;
 
-      var linesHtml = lines.map(function(line, i) {
-        return '<span>' + (i + 1) + '</span>';
-      }).join('');
+      var langMatch = code.className.match(/language-(\w+)/);
+      var lang = langMatch ? langMatch[1] : 'text';
 
-      var lineNumbers = document.createElement('div');
-      lineNumbers.className = 'code-line-numbers';
-      lineNumbers.innerHTML = linesHtml;
+      pre.classList.add('line-numbers');
 
       var wrapper = document.createElement('div');
-      wrapper.className = 'code-wrapper';
-
-      var codeContent = document.createElement('div');
-      codeContent.className = 'code-content';
-      codeContent.appendChild(pre.cloneNode(true));
-
+      wrapper.className = 'code-block';
       pre.parentNode.insertBefore(wrapper, pre);
-      wrapper.appendChild(lineNumbers);
-      wrapper.appendChild(codeContent);
 
       var header = document.createElement('div');
       header.className = 'code-header';
@@ -123,28 +126,24 @@
       copyBtn.className = 'code-btn copy-btn';
       copyBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg><span>Copy</span>';
 
-      copyBtn.addEventListener('click', (function(codeToCopy, btn) {
-        return function() {
-          navigator.clipboard.writeText(codeToCopy).then(function() {
-            btn.classList.add('copied');
-            btn.querySelector('span').textContent = 'Copied!';
-            setTimeout(function() {
-              btn.classList.remove('copied');
-              btn.querySelector('span').textContent = 'Copy';
-            }, 1500);
-          });
-        };
-      })(code, copyBtn));
+      copyBtn.addEventListener('click', function() {
+        var text = code.textContent;
+        navigator.clipboard.writeText(text).then(function() {
+          copyBtn.classList.add('copied');
+          copyBtn.querySelector('span').textContent = 'Copied!';
+          setTimeout(function() {
+            copyBtn.classList.remove('copied');
+            copyBtn.querySelector('span').textContent = 'Copy';
+          }, 1500);
+        });
+      });
 
       actions.appendChild(copyBtn);
       header.appendChild(langSpan);
       header.appendChild(actions);
 
-      pre.parentNode.removeChild(pre);
-
-      var codeBlock = wrapper.parentNode;
-      codeBlock.insertBefore(header, wrapper);
-      codeBlock.classList.add('code-block');
+      wrapper.appendChild(header);
+      wrapper.appendChild(pre);
     });
   }
 
@@ -161,7 +160,7 @@
         var id = decodeURIComponent(href.substring(1));
         var heading = document.getElementById(id);
         if (heading) {
-          headingData.push({ id: id, link: link, heading: heading });
+          headingData.push({ id: id, link: link, heading: heading, href: href });
         }
       }
     });
@@ -169,8 +168,6 @@
     if (headingData.length === 0) return;
 
     var activeLink = null;
-    var isScrolling = false;
-    var lastScrollY = 0;
 
     function setActiveLink(link) {
       if (link === activeLink) return;
@@ -178,51 +175,36 @@
       if (link) {
         link.classList.add('active');
         activeLink = link;
-        var hash = link.getAttribute('href');
-        history.replaceState(null, '', hash);
+        history.replaceState(null, '', link.getAttribute('href'));
       }
     }
 
     function updateActiveLink() {
       var scrollY = window.scrollY;
       var headerHeight = 100;
-      var closestHeading = null;
-      var closestDistance = Infinity;
 
       headingData.forEach(function(data) {
-        var offsetTop = data.heading.offsetTop - headerHeight;
-        if (scrollY >= offsetTop) {
-          var distance = scrollY - offsetTop;
-          if (distance < closestDistance) {
-            closestDistance = distance;
-            closestHeading = data;
-          }
+        var rect = data.heading.getBoundingClientRect();
+        var offsetTop = rect.top + scrollY - headerHeight;
+
+        if (scrollY >= offsetTop - 50) {
+          setActiveLink(data.link);
         }
       });
-
-      if (closestHeading) {
-        setActiveLink(closestHeading.link);
-      }
     }
 
+    var scrollTimeout;
     window.addEventListener('scroll', function() {
-      if (isScrolling) return;
-      isScrolling = true;
-      requestAnimationFrame(function() {
+      if (scrollTimeout) return;
+      scrollTimeout = setTimeout(function() {
         updateActiveLink();
-        isScrolling = false;
-      });
+        scrollTimeout = null;
+      }, 50);
     }, { passive: true });
 
     window.addEventListener('resize', updateActiveLink, { passive: true });
     updateActiveLink();
   }
-
-  document.addEventListener('DOMContentLoaded', function() {
-    wrapCodeBlocks();
-    setTimeout(setupTocScrollSpy, 100);
-    initTagColors();
-  });
 
   function initTagColors() {
     var tags = document.querySelectorAll('.tag-item');
