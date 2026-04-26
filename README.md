@@ -70,6 +70,14 @@ pnpm clean && pnpm build
 
 主题配置文件位于 `themes/nova/_config.yml`。
 
+### 主题名称
+
+```yaml
+name: Nova
+```
+
+控制页脚显示的主题名称，可自定义。
+
 ### 导航菜单
 
 ```yaml
