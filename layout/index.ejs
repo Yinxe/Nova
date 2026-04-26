@@ -1,0 +1,19 @@
+<% if (is_home()) { %>
+  <section class="post-list">
+    <% page.posts.each(function(post) { %>
+      <article class="post-item">
+        <h2><a href="<%= url_for(post.path) %>"><%= post.title %></a></h2>
+        <div class="post-meta">
+          <span><%= date(post.date) %></span>
+          <% if (post.categories.length) { %>
+            <span><%= list_categories(post.categories, { show_count: false }) %></span>
+          <% } %>
+        </div>
+        <div class="post-excerpt">
+          <%= truncate(strip_html(post.content), { length: theme.excerpt_length }) %>
+        </div>
+      </article>
+    <% }) %>
+    <%- paginator() %>
+  </section>
+<% } %>

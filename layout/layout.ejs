@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="<%= config.language %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= page.title %> | <%= config.title %></title>
+  <%- css('css/style.css') %>
+</head>
+<body>
+  <header id="header">
+    <div class="container">
+      <h1><a href="<%= url_for('/') %>"><%= config.title %></a></h1>
+      <nav>
+        <% for (var i in theme.menu) { %>
+          <a href="<%= url_for(theme.menu[i]) %>"><%= i %></a>
+        <% } %>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <div class="container">
+      <%- body %>
+    </div>
+  </main>
+
+  <footer id="footer">
+    <div class="container">
+      <p>&copy; <%= new Date().getFullYear() %> <%= config.author %></p>
+    </div>
+  </footer>
+
+  <%- js('js/script.js') %>
+</body>
+</html>

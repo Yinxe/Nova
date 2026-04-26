@@ -1,0 +1,15 @@
+menu:
+  Home: /
+  Archives: /archives
+  About: /about
+
+widgets:
+  - search
+  - recent_posts
+  - category
+  - tagcloud
+
+excerpt_length: 200
+
+comment:
+  provider: 
