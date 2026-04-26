@@ -1,7 +1,22 @@
 menu:
-  Home: /
-  Archives: /archives
-  About: /about
+  Home:
+    path: /
+    icon: home
+  Archives:
+    path: /archives
+    icon: archive
+  Categories:
+    path: /categories
+    icon: folder
+  Tags:
+    path: /tags
+    icon: tags
+  Links:
+    path: /links
+    icon: link
+  About:
+    path: /about
+    icon: user
 
 widgets:
   - search
@@ -12,4 +27,4 @@ widgets:
 excerpt_length: 200
 
 comment:
-  provider: 
+  provider:

@@ -90,7 +90,7 @@
       <div class="load-more">
         <a href="<%= url_for('/archives') %>" class="more-btn">
           <span>View All</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
+          <%- partial('partial/icon', { icon: 'arrow-right' }) %>
         </a>
       </div>
     <% } %>

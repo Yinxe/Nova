@@ -1,4 +1,61 @@
-<section class="archive">
-  <h1><%= __('Archive') %></h1>
-  <%- list_archives() %>
+<section class="archive-page">
+  <div class="archive-header">
+    <div class="archive-header-bg"></div>
+    <div class="archive-header-content">
+      <div class="section-header">
+        <span class="section-tag">//</span>
+        <h1>Archive</h1>
+      </div>
+      <p class="archive-subtitle">// <%= site.posts.length %> articles in total //</p>
+    </div>
+  </div>
+
+  <div class="archive-timeline">
+    <% var posts = site.posts.sort('date', -1); %>
+    <% var years = {}; %>
+    <% posts.each(function(post) { %>
+      <% var year = post.date.year(); %>
+      <% if (!years[year]) { years[year] = []; } %>
+      <% years[year].push(post); %>
+    <% }); %>
+
+    <% Object.keys(years).sort().reverse().forEach(function(year) { %>
+      <div class="year-group">
+        <div class="year-marker">
+          <span class="year-number"><%= year %></span>
+          <span class="year-count"><%= years[year].length %> posts</span>
+        </div>
+        <div class="year-posts">
+          <% years[year].forEach(function(post) { %>
+            <article class="timeline-post">
+              <div class="timeline-dot"></div>
+              <div class="timeline-date">
+                <span class="date-month"><%= post.date.format('MMM') %></span>
+                <span class="date-day"><%= post.date.format('DD') %></span>
+              </div>
+              <div class="timeline-content">
+                <h2 class="timeline-title">
+                  <a href="<%= url_for(post.path) %>"><%= post.title %></a>
+                </h2>
+                <% if (post.categories.length || post.tags.length) { %>
+                  <div class="timeline-meta">
+                    <% if (post.categories.length) { %>
+                      <% post.categories.each(function(cat) { %>
+                        <span class="meta-category"><%= cat.name %></span>
+                      <% }); %>
+                    <% } %>
+                    <% if (post.tags.length) { %>
+                      <% post.tags.each(function(tag) { %>
+                        <span class="meta-tag"><%= tag.name %></span>
+                      <% }); %>
+                    <% } %>
+                  </div>
+                <% } %>
+              </div>
+            </article>
+          <% }); %>
+        </div>
+      </div>
+    <% }); %>
+  </div>
 </section>
