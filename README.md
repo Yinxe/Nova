@@ -219,6 +219,10 @@ cover: /images/post-cover.jpg
 
 ### Links 页面
 
+Links 页面使用 Hexo 的数据文件功能来管理友链。
+
+**1. 创建页面文件**
+
 创建 `source/links/index.md`：
 
 ```yaml
@@ -226,10 +230,51 @@ cover: /images/post-cover.jpg
 title: Links
 date: 2024-01-01 00:00:00
 layout: links
+description: 交换友链？欢迎留言！
 ---
 ```
 
-在页面正文中添加链接列表（使用 Markdown 链接格式）。
+`description` 为页面副标题，可选。
+
+**2. 配置友链数据**
+
+创建 `source/_data/links.yaml`：
+
+```yaml
+Friends:
+  - name: 友人A
+    url: https://friend-a.com
+    avatar: https://friend-a.com/avatar.png
+    description: 一个热爱技术的开发者
+
+  - name: 技术博客
+    url: https://blog.example.com
+    avatar: https://blog.example.com/avatar.png
+    description: 分享前端技术干货
+
+文档:
+  - name: MDN
+    url: https://developer.mozilla.org
+    avatar: https://developer.mozilla.org/favicon.ico
+    description: Web 技术文档
+
+常用:
+  - name: GitHub
+    url: https://github.com
+    avatar: https://github.githubassets.com/favicons/favicon.svg
+    description: 代码托管平台
+```
+
+**数据结构说明：**
+
+| 字段 | 必填 | 说明 |
+|------|------|------|
+| `name` | 是 | 链接名称 |
+| `url` | 是 | 链接地址 |
+| `avatar` | 是 | 头像图片 URL |
+| `description` | 否 | 链接描述 |
+
+顶级 key（如 `Friends`、`文档`）会作为分类标题显示，支持中文和英文分类名。
 
 ## 自定义
 
