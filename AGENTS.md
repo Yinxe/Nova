@@ -1,14 +1,16 @@
-# Hexo Theme Develop
+# Glacier Theme
+
+> Hexo theme with cyberpunk aesthetics, dual-tone cyan/purple accents, glassmorphism cards, and smooth dark/light toggle.
 
 ## Context
 
-This is a Hexo **theme** repository. Parent blog: `/home/yinxin/hexo/`.
+This is a Hexo **theme** repository. Theme lives in `themes/glacier/`, parent blog is `/home/yinxin/hexo/`.
 
 ## Quick Commands
 
 ```bash
 cd /home/yinxin/hexo
-pnpm clean && pnpm build    # Full rebuild
+pnpm clean && pnpm build    # Full rebuild (hexo clean && hexo generate)
 pnpm server                 # Dev server at localhost:4000
 ```
 
