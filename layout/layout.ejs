@@ -143,25 +143,46 @@
       return text.replace(regex, '<mark>$1</mark>');
     }
 
+    function getMatchSnippet(content, query, contextLen) {
+      var plainText = content.replace(/<[^>]+>/g, '');
+      var lowerText = plainText.toLowerCase();
+      var lowerQuery = query.toLowerCase();
+      var matchIndex = lowerText.indexOf(lowerQuery);
+
+      if (matchIndex === -1) {
+        return plainText.substring(0, 100) + '...';
+      }
+
+      var start = Math.max(0, matchIndex - contextLen);
+      var end = Math.min(plainText.length, matchIndex + query.length + contextLen);
+      var snippet = plainText.substring(start, end);
+
+      if (start > 0) snippet = '...' + snippet;
+      if (end < plainText.length) snippet = snippet + '...';
+
+      return snippet;
+    }
+
     function performSearch(query) {
       if (!query.trim()) {
         results.innerHTML = '<div class="search-empty">Type to search...</div>';
         selectedIndex = -1;
         return;
       }
-      query = query.toLowerCase();
+      var lowerQuery = query.toLowerCase();
       var matches = searchData.filter(function(item) {
-        return item.title.toLowerCase().includes(query) ||
-               item.content.toLowerCase().includes(query);
+        return item.title.toLowerCase().includes(lowerQuery) ||
+               item.content.toLowerCase().includes(lowerQuery);
       }).slice(0, 8);
 
       if (matches.length) {
         results.innerHTML = matches.map(function(item, i) {
-          var excerpt = item.content.replace(/<[^>]+>/g, '').substring(0, 80);
+          var snippet = getMatchSnippet(item.content, query, 60);
           return '<a href="' + item.url + '" class="search-result-item' + (i === selectedIndex ? ' selected' : '') + '" data-index="' + i + '">' +
                  '<div class="result-title">' + highlight(item.title, query) + '</div>' +
-                 '<div class="result-excerpt">' + highlight(excerpt + '...', query) + '</div></a>';
+                 '<div class="result-excerpt">' + highlight(snippet, query) + '</div></a>';
         }).join('');
+        selectedIndex = -1;
       } else {
         results.innerHTML = '<div class="search-no-results">No results found for "' + query + '"</div>';
       }
