@@ -1,0 +1,53 @@
+<article class="links-page">
+  <div class="page-header">
+    <div class="page-header-bg"></div>
+    <div class="page-header-content">
+      <div class="section-header">
+        <span class="section-tag">//</span>
+        <h1><%= page.title %></h1>
+      </div>
+      <% if (page.description) { %>
+        <p class="page-subtitle"><%= page.description %></p>
+      <% } %>
+    </div>
+  </div>
+
+  <% if (page.content && page.content.trim()) { %>
+    <section class="links-intro">
+      <div class="section-header">
+        <span class="section-tag">//</span>
+        <h2>关于</h2>
+      </div>
+      <div class="page-content">
+        <%- page.content %>
+      </div>
+    </section>
+  <% } %>
+
+  <% const linksData = get_links_data(); %>
+  <% Object.keys(linksData).forEach(function(categoryName) { %>
+    <% const linksList = linksData[categoryName]; %>
+    <section class="link-category">
+      <div class="section-header">
+        <span class="section-tag">//</span>
+        <h2><%= categoryName %></h2>
+      </div>
+      <div class="link-cards">
+        <% linksList.forEach(function(link) { %>
+          <a href="<%= link.url %>" class="friend-card" target="_blank" rel="noopener">
+            <div class="friend-avatar">
+              <img src="<%= link.avatar %>" alt="<%= link.name %>" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect fill=%22%2300d4ff%22 width=%22100%22 height=%22100%22 rx=%2220%22/><text x=%2250%22 y=%2258%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2240%22 font-family=%22sans-serif%22><%= link.name.charAt(0).toUpperCase() %></text></svg>'">
+            </div>
+            <div class="friend-info">
+              <h3 class="friend-name"><%= link.name %></h3>
+              <p class="friend-desc"><%= link.description %></p>
+            </div>
+            <div class="friend-arrow">
+              <%- partial('partial/icon', { icon: 'arrow-right' }) %>
+            </div>
+          </a>
+        <% }); %>
+      </div>
+    </section>
+  <% }); %>
+</article>
