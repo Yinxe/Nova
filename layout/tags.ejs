@@ -1,54 +1,73 @@
-<section class="category-page">
+<section class="tags-page">
   <div class="page-header">
     <div class="page-header-bg"></div>
     <div class="page-header-content">
       <div class="section-header">
         <span class="section-tag">//</span>
-        <h1><%= page.tag %></h1>
+        <h1>Tags</h1>
       </div>
-      <p class="page-subtitle">// <%= page.posts ? page.posts.length : 0 %> posts with this tag //</p>
+      <p class="page-subtitle">// <%= site.tags.length %> tags in total //</p>
     </div>
   </div>
 
-  <% if (page.posts && page.posts.length) { %>
-    <div class="posts-grid">
-      <% page.posts.each(function(post) { %>
-        <article class="post-card">
-          <% if (post.cover) { %>
-            <div class="card-cover">
-              <img src="<%= post.cover %>" alt="<%= post.title %>">
-            </div>
-          <% } %>
-          <div class="card-content">
-            <h3 class="card-title">
-              <a href="<%= url_for(post.path) %>"><%= post.title %></a>
-            </h3>
-            <div class="card-meta">
-              <time><%= date(post.date, 'YYYY-MM-DD') %></time>
-              <% if (post.categories.length) { %>
-                <span class="card-category"><%= post.categories.data[0].name %></span>
-              <% } %>
-            </div>
-            <% if (post.tags.length) { %>
-              <div class="card-tags">
-                <% post.tags.each(function(tag) { %>
-                  <span class="tag"><%= tag.name %></span>
-                <% }); %>
-              </div>
-            <% } %>
-          </div>
-          <div class="card-overlay"></div>
-        </article>
-      <% }); %>
+  <div class="tagcloud-wrapper">
+    <div class="tagcloud" id="tagcloud">
+      <%- tagcloud(site.tags, {
+        minfont: 13,
+        maxfont: 32,
+        amount: 100,
+        orderby: 'name',
+        order: 1,
+        show_count: true
+      }) %>
     </div>
-
-    <% if (page.posts.length > 6) { %>
-      <div class="pagination">
-        <%- paginator({
-          prev_text: '< ' + __('prev'),
-          next_text: __('next') + ' >'
-        }) %>
-      </div>
-    <% } %>
-  <% } %>
+  </div>
 </section>
+
+<script>
+(function() {
+  var cloud = document.getElementById('tagcloud');
+  if (!cloud || cloud.dataset.processed) return;
+  cloud.dataset.processed = 'true';
+
+  var links = cloud.querySelectorAll('a');
+  var colors = [
+    '#55556a', '#6b9ff9', '#8b5cf6', '#a855f7',
+    '#c084fc', '#00d4ff', '#22d3ee', '#67e8f9'
+  ];
+  links.forEach(function(link) {
+    var countSpan = link.querySelector('.count');
+    var count = countSpan ? countSpan.textContent.trim() : '';
+    var name = countSpan ? link.firstChild.textContent.trim() : link.textContent.trim();
+    name = name.replace(/^#/, '');
+
+    link.innerHTML = '<span class="tag-name">#' + name + '</span>' + (count ? '<span class="tag-count">(' + count + ')</span>' : '');
+
+    var style = link.getAttribute('style') || '';
+    var sizeMatch = style.match(/font-size:\s*(\d+)/);
+    if (sizeMatch) {
+      var size = parseInt(sizeMatch[1], 10);
+      var level = size <= 13 ? 0 : size <= 15 ? 1 : size <= 17 ? 2 : size <= 19 ? 3 : size <= 22 ? 4 : size <= 26 ? 5 : size <= 29 ? 6 : 7;
+      link.style.setProperty('--tag-color', colors[level] || colors[0]);
+    }
+    link.style.textDecoration = 'none';
+    link.style.display = 'inline-flex';
+    link.style.alignItems = 'center';
+    link.style.gap = '2px';
+    link.style.padding = '6px 12px';
+    link.style.margin = '4px 6px';
+    link.style.borderRadius = '6px';
+    link.style.background = 'rgba(255,255,255,0.03)';
+    link.style.border = 'none';
+    link.style.transition = 'all 0.2s ease';
+    link.addEventListener('mouseenter', function() {
+      this.style.background = 'rgba(0,212,255,0.12)';
+      this.style.transform = 'translateY(-2px)';
+    });
+    link.addEventListener('mouseleave', function() {
+      this.style.background = 'rgba(255,255,255,0.03)';
+      this.style.transform = 'translateY(0)';
+    });
+  });
+})();
+</script>
