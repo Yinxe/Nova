@@ -19,7 +19,7 @@
       const h2Match = content.match(/<h2[^>]*>(.*?)<\/h2>/i);
       let introTitle = '';
       let introContent = content;
-      
+
       if (h2Match) {
         introTitle = h2Match[1];
         introContent = content.replace(h2Match[0], '');
@@ -60,7 +60,9 @@
               <%- partial('partial/icon', { icon: 'arrow-right' }) %>
             </div>
           </a>
-<% }); %>
+        <% }); %>
+      </div>
+    </section>
   <% }); %>
 </article>
 
