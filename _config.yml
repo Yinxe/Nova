@@ -45,4 +45,15 @@ hotlinks:
 excerpt_length: 200
 
 comment:
-  provider:
+  provider: giscus
+  giscus:
+    repo: Yinxe/Yinxe.github.io
+    repoId: R_kgDOSG8FoA
+    category: Announcements
+    categoryId: DIC_kwDOSG8FoM4C7vcp
+    mapping: pathname
+    strict: 0
+    reactionsEnabled: 1
+    emitMetadata: 0
+    inputPosition: top
+    lang: zh-CN

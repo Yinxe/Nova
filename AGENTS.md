@@ -31,7 +31,7 @@ Each page imports its own CSS via `<%- css('css/xxx.css') %>` in the template:
 - `base.css` - CSS variables, reset, scrollbar, noise overlay
 - `layout.css` - Header, Footer, content wrapper
 - `components.css` - Logo, nav, theme-toggle, pagination, animations
-- `home.css`, `archive.css`, `categories.css`, `tags.css`, `about.css`, `links.css` - Page-specific
+- `home.css`, `archive.css`, `categories.css`, `tags.css`, `about.css`, `links.css`, `post.css` - Page-specific
 
 ## Key Conventions
 
@@ -42,21 +42,29 @@ Each page imports its own CSS via `<%- css('css/xxx.css') %>` in the template:
 - Template names: plural for collections (`categories.ejs`, `tags.ejs`, `links.ejs`)
 - Tag cloud: JS adds `#` prefix and `--tag-color` CSS variable
 
-## About Page Contacts
+## Comments
 
+Comment component: `layout/partial/comment.ejs` - Giscus GitHub Discussions.
+
+Config in `_config.yml`:
 ```yaml
-contacts:
-  github: https://github.com/username
-  email: hello@example.com
-  qq: 123456789           # 点击复制
-  wechat: wxid_xxx        # 点击复制
-  phone: 13800138000      # tel 链接
-  twitter: https://twitter.com/xxx
-  bilibili: https://bilibili.com/xxx
-  douyin: https://douyin.com/xxx
-  rss: /atom.xml
+comment:
+  provider: giscus
+  giscus:
+    repo: Yinxe/Yinxe.github.io
+    repoId: R_kgDOSG8FoA
+    category: Announcements
+    categoryId: DIC_kwDOSG8FoM4C7vcp
 ```
+
+Enable/disable per-post via front-matter: `comment: false` disables comments for that post.
+
+Comment theme syncs with blog dark/light mode automatically.
 
 ## Skills
 
 - Load `hexo-theme-development` skill when creating templates, helpers, or i18n
+
+## About Page Contacts
+
+Contacts config is documented in README.md. Key fields: `github`, `email`, `qq` (click to copy), `wechat` (click to copy), `phone` (tel link), `twitter`, `bilibili`, `douyin`, `rss`.

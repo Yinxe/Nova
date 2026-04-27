@@ -11,6 +11,7 @@
 - **一言打字机** - 首页随机语句打字机效果
 - **Hot Links** - 可配置式快速链接卡片
 - **响应式布局** - 适配桌面端与移动端
+- **Giscus 评论** - GitHub Discussions 评论系统，支持主题同步
 
 ## 安装
 
@@ -30,10 +31,6 @@ pnpm add hexo-generator-searchdb
 ```
 
 `hexo-generator-searchdb` 用于生成本地搜索索引。
-
-**可选依赖：**
-
-如需评论功能，可安装评论插件（如 `hexo-next-gitalk`、`hexo-valine` 等）。
 
 ### 3. 配置 Hexo
 
@@ -158,10 +155,46 @@ search:
 
 ```yaml
 excerpt_length: 200  # 文章摘要长度
-
-comment:
-  provider: ''  # 评论系统（待实现）
 ```
+
+### 评论系统
+
+主题集成 [Giscus](https://giscus.app/zh-CN) 评论系统，基于 GitHub Discussions。
+
+**配置步骤：**
+
+1. 安装 [Giscus App](https://github.com/apps/giscus) 并授权仓库
+2. 在 Giscus 官网生成配置，获取对应的 `repo`、`repo-id`、`category`、`category-id`
+3. 在主题 `_config.yml` 中配置：
+
+```yaml
+comment:
+  provider: giscus
+  giscus:
+    repo: Yinxe/Yinxe.github.io      # 仓库名
+    repoId: R_kgDOxxx                # 仓库 ID
+    category: Announcements           # 讨论分类
+    categoryId: DIC_kwDOxxx           # 分类 ID
+    mapping: pathname                # 映射方式
+    inputPosition: top               # 输入框位置
+    lang: zh-CN                      # 语言
+```
+
+**关闭单篇文章评论：**
+
+在文章 front-matter 中设置 `comment: false`：
+
+```yaml
+---
+title: 我的文章
+date: 2024-01-01
+comment: false
+---
+```
+
+**主题同步：**
+
+评论组件会自动跟随博客的 dark/light 主题切换。
 
 ## 页面配置
 
